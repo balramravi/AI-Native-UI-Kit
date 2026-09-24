@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "registry": "node scripts/build-registry.mjs",
-    "prebuild": "node scripts/build-registry.mjs",
+    "projects": "node scripts/build-projects.mjs",
+    "prebuild": "node scripts/build-registry.mjs && node scripts/build-projects.mjs",
     "build": "next build",
     "dev": "next dev",
     "start": "next start",

@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: base, changeFrequency: 'weekly', priority: 1 },
+    { url: `${base}/projects/`, changeFrequency: 'weekly', priority: 0.6 },
     ...docs,
   ];
 }

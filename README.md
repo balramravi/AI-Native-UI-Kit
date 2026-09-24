@@ -15,6 +15,20 @@ yarn dev
 
 Open http://localhost:3000 with your browser to see the result.
 
+## Standalone projects (`/projects`)
+
+Anything in `public/projects/<name>/` is published as-is at
+`https://ai-native-ui.com/projects/<name>/`, separate from the Next.js site.
+
+1. Create `public/projects/<name>/index.html` (plus any CSS/JS/images it uses).
+2. Give it a `<title>` and `<meta name="description">`; these fill its card.
+3. Push to `main`. The build regenerates `public/projects/index.html` (the
+   listing at `/projects/`) via `scripts/build-projects.mjs`.
+
+Use relative asset paths (`./app.js`) or full paths (`/projects/<name>/app.js`).
+Folders starting with `_` or `.` are not listed. Run `npm run projects` to
+regenerate the listing locally.
+
 ## Explore
 
 In the project, you can see:
