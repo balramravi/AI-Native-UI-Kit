@@ -7,7 +7,7 @@ export function SiteFooter() {
 
   return (
     <footer className="relative mt-auto border-t border-fd-border">
-      <div className="mx-auto flex max-w-5xl flex-col gap-8 px-4 py-12 sm:flex-row sm:items-start sm:justify-between">
+      <div className="mx-auto flex max-w-[1400px] flex-col gap-8 px-4 py-12 sm:flex-row sm:items-start sm:justify-between">
         <div className="max-w-sm">
           <div className="text-lg font-bold tracking-tight">AI Native UI Kit</div>
           <p className="mt-2 text-sm text-fd-muted-foreground">
