@@ -144,7 +144,7 @@ export default function HomePage() {
       <section
         id="components"
         aria-labelledby="components-title"
-        className="scroll-mt-16 bg-fd-secondary/60 pt-14 pb-24 dark:bg-fd-secondary/30"
+        className="scroll-mt-16 bg-white pt-14 pb-24 dark:bg-fd-background"
       >
         <div className="mx-auto max-w-[1240px] px-4 sm:px-7">
           <div className="flex flex-wrap items-end justify-between gap-5">

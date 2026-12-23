@@ -84,7 +84,7 @@ export function Gallery() {
         <div
           role="group"
           aria-label="Filter by pattern family"
-          className="flex max-w-full flex-wrap gap-1.5 rounded-2xl bg-fd-background/60 p-1.5"
+          className="flex max-w-full flex-wrap gap-1.5 rounded-2xl bg-fd-secondary p-1.5"
         >
           {families.map((f) => {
             const n = f === "All" ? items.length : items.filter((i) => i.family === f).length;
