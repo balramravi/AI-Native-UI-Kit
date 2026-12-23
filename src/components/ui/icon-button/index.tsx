@@ -89,7 +89,7 @@ export function IconButton({
           "disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:size-5 " +
           (active
             ? "bg-(--a) text-white "
-            : "bg-zinc-100 text-zinc-600 hover:text-zinc-900 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:text-white ") +
+            : "border border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:text-white ") +
           (pulse && !pressed ? "animate-[ib-pulse_1.2s_ease-in-out_infinite] motion-reduce:animate-none " : "") +
           className
         }

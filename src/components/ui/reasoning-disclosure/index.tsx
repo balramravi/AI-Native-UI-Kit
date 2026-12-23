@@ -76,12 +76,12 @@ export function ReasoningDisclosure({
         <ol className="grid gap-2.5">
           {steps.map((s, i) => (
             <li key={i} className="grid grid-cols-[18px_1fr] gap-2 text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-              <span className="font-mono text-[11px] text-zinc-400">{i + 1}.</span>
+              <span className="font-mono text-[11px] text-zinc-500">{i + 1}.</span>
               <span>{s}</span>
             </li>
           ))}
           {thinking && (
-            <li className="grid grid-cols-[18px_1fr] gap-2 text-[13px] text-zinc-400">
+            <li className="grid grid-cols-[18px_1fr] gap-2 text-[13px] text-zinc-500 dark:text-zinc-400">
               <span className="font-mono text-[11px]">{steps.length + 1}.</span>
               <span className="animate-pulse motion-reduce:animate-none">Working…</span>
             </li>

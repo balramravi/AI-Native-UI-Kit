@@ -75,12 +75,12 @@ export function AnswerCompare({ drafts = DEFAULT_DRAFTS, onChoose, className = "
               "flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-[13px] font-medium transition-colors " +
               (i === tab
                 ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-950 dark:text-white"
-                : "text-zinc-500 hover:text-zinc-800 dark:text-zinc-400")
+                : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-300")
             }
           >
             {chosen === d.id && <Check size={13} className="text-(--a)" aria-label="kept" />}
             {d.label}
-            {d.note && <span className="font-normal text-zinc-400">· {d.note}</span>}
+            {d.note && <span className="font-normal text-zinc-500">· {d.note}</span>}
           </button>
         ))}
       </div>

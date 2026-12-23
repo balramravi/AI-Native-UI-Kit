@@ -80,7 +80,7 @@ export function RevealContent({
           aria-expanded={open}
           aria-controls={id}
           onClick={toggle}
-          className="h-9 rounded-xl bg-zinc-100 px-3.5 text-[13px] font-medium text-zinc-700 shadow-[inset_0_1px_2px_rgba(15,25,45,.08)] transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--a) dark:bg-zinc-800 dark:text-zinc-200 dark:hover:text-white"
+          className="h-9 rounded-xl border border-zinc-300 bg-white px-3.5 text-[13px] font-medium text-zinc-700 shadow-[0_1px_2px_rgba(15,25,45,.08)] transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--a) dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:text-white"
         >
           {open ? hideLabel : revealLabel}
         </button>

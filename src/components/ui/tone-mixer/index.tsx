@@ -40,8 +40,8 @@ const css = `
 .ai-fader{-webkit-appearance:none;appearance:none;writing-mode:vertical-lr;direction:rtl;width:34px;height:130px;background:transparent;cursor:pointer}
 .ai-fader::-webkit-slider-runnable-track{width:6px;border-radius:3px;background:color-mix(in oklab,currentColor 22%,transparent)}
 .ai-fader::-moz-range-track{width:6px;border-radius:3px;background:color-mix(in oklab,currentColor 22%,transparent)}
-.ai-fader::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:20px;margin-left:-12px;border-radius:7px;border:1px solid rgba(15,25,45,.14);background:#fff linear-gradient(var(--ai-accent,#25765b),var(--ai-accent,#25765b)) center/14px 3px no-repeat;box-shadow:0 1px 2px rgba(15,25,45,.25),0 3px 8px rgba(15,25,45,.15)}
-.ai-fader::-moz-range-thumb{width:30px;height:20px;border-radius:7px;border:1px solid rgba(15,25,45,.14);background:#fff linear-gradient(var(--ai-accent,#25765b),var(--ai-accent,#25765b)) center/14px 3px no-repeat;box-shadow:0 1px 2px rgba(15,25,45,.25),0 3px 8px rgba(15,25,45,.15)}
+.ai-fader::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:20px;margin-left:-12px;border-radius:7px;border:1.5px solid #71717a;background:#fff linear-gradient(var(--ai-accent,#25765b),var(--ai-accent,#25765b)) center/14px 3px no-repeat;box-shadow:0 1px 2px rgba(15,25,45,.25),0 3px 8px rgba(15,25,45,.15)}
+.ai-fader::-moz-range-thumb{width:30px;height:20px;border-radius:7px;border:1.5px solid #71717a;background:#fff linear-gradient(var(--ai-accent,#25765b),var(--ai-accent,#25765b)) center/14px 3px no-repeat;box-shadow:0 1px 2px rgba(15,25,45,.25),0 3px 8px rgba(15,25,45,.15)}
 .ai-fader:focus-visible{outline:2px solid var(--ai-accent,#25765b);outline-offset:2px;border-radius:8px}
 `;
 
@@ -65,7 +65,7 @@ export function ToneMixer({
   return (
     <div className={"grid w-full justify-items-center gap-3.5 " + className}>
       <style href="ai-tone-mixer" precedence="default">{css}</style>
-      <div className="flex gap-6 rounded-[20px] bg-zinc-100 px-5 pt-4 pb-3 text-zinc-500 shadow-[inset_0_1px_3px_rgba(15,25,45,.1)] dark:bg-zinc-800 dark:text-zinc-400">
+      <div className="flex gap-6 rounded-[20px] bg-zinc-100 px-5 pt-4 pb-3 text-zinc-600 shadow-[inset_0_1px_3px_rgba(15,25,45,.1)] dark:bg-zinc-800 dark:text-zinc-400">
         {channels.map((c) => (
           <label key={c.id} className="grid justify-items-center gap-2.5">
             <span className="font-mono text-[10px] font-medium tracking-widest uppercase">{c.label}</span>

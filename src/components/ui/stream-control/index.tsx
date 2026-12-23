@@ -66,7 +66,7 @@ export function StreamControl({
         )}
         <span aria-live={done || paused ? "polite" : "off"}>{text.slice(0, shown)}</span>
         {!done && !paused && <span aria-hidden="true" className="animate-pulse text-(--a)">▍</span>}
-        {paused && <span className="ml-1 text-xs text-zinc-400">(paused)</span>}
+        {paused && <span className="ml-1 text-xs text-zinc-500 dark:text-zinc-400">(paused)</span>}
       </div>
 
       {paused ? (

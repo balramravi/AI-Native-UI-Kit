@@ -73,19 +73,19 @@ export function SegmentedControl({
       }
     >
       {label && (
-        <span id={labelId} className="text-[12.5px] text-zinc-500 dark:text-zinc-400">
+        <span id={labelId} className="text-[12.5px] text-zinc-600 dark:text-zinc-400">
           {label}
         </span>
       )}
       <div
         role="radiogroup"
         aria-labelledby={label ? labelId : undefined}
-        className="relative grid w-full rounded-[14px] bg-zinc-100 p-1 shadow-[inset_0_1px_3px_rgba(15,25,45,.1)] dark:bg-zinc-800"
+        className="relative grid w-full rounded-[14px] border border-zinc-300 bg-zinc-100 p-1 dark:border-zinc-700 dark:bg-zinc-800"
         style={{ gridTemplateColumns: `repeat(${options.length}, 1fr)` }}
       >
         <span
           aria-hidden="true"
-          className="absolute top-1 bottom-1 left-1 rounded-[10px] bg-white shadow-[0_1px_2px_rgba(15,25,45,.12),0_4px_10px_rgba(15,25,45,.08)] transition-transform duration-300 ease-[cubic-bezier(.3,1.4,.5,1)] motion-reduce:transition-none dark:bg-zinc-950"
+          className="absolute top-1 bottom-1 left-1 rounded-[10px] bg-white ring-1 ring-zinc-400 shadow-[0_1px_2px_rgba(15,25,45,.12),0_4px_10px_rgba(15,25,45,.08)] dark:ring-zinc-500 transition-transform duration-300 ease-[cubic-bezier(.3,1.4,.5,1)] motion-reduce:transition-none dark:bg-zinc-950"
           style={{
             width: `calc((100% - 8px) / ${options.length})`,
             transform: `translateX(${index * 100}%)`,
@@ -106,7 +106,7 @@ export function SegmentedControl({
             className={
               "relative z-10 h-[38px] rounded-[10px] text-[13.5px] font-medium transition-colors " +
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--a) " +
-              (i === index ? "text-zinc-900 dark:text-white" : "text-zinc-500 hover:text-zinc-700 dark:text-zinc-400")
+              (i === index ? "font-semibold text-zinc-900 dark:text-white" : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-300")
             }
           >
             {o.label}

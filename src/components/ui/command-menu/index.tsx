@@ -136,7 +136,7 @@ export function CommandMenu({
                     {m.icon ?? (m.group === "Ask AI" ? <Sparkles size={15} /> : <CornerDownLeft size={15} />)}
                   </span>
                   <span className="flex-1">{m.label}</span>
-                  {m.hint && <kbd className="font-mono text-[11px] text-zinc-400">{m.hint}</kbd>}
+                  {m.hint && <kbd className="font-mono text-[11px] text-zinc-500">{m.hint}</kbd>}
                 </div>
               ),
             )}

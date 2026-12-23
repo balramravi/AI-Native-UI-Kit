@@ -33,10 +33,10 @@ function seeded(seed: number) {
 
 const css = `
 .ai-value{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;border-radius:3px;cursor:pointer;
-background:linear-gradient(var(--ai-accent,#25765b),var(--ai-accent,#25765b)) 0 50%/var(--p,40%) 6px no-repeat,linear-gradient(var(--ai-track,#e4e4e7),var(--ai-track,#e4e4e7)) 0 50%/100% 6px no-repeat}
-.dark .ai-value{--ai-track:#3f3f46}
-.ai-value::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid rgba(15,25,45,.14);box-shadow:0 1px 2px rgba(15,25,45,.2),0 4px 10px rgba(15,25,45,.14);cursor:grab;transition:transform .12s}
-.ai-value::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid rgba(15,25,45,.14);box-shadow:0 1px 2px rgba(15,25,45,.2),0 4px 10px rgba(15,25,45,.14);cursor:grab}
+background:linear-gradient(var(--ai-accent,#25765b),var(--ai-accent,#25765b)) 0 50%/var(--p,40%) 6px no-repeat,linear-gradient(var(--ai-track,#d4d4d8),var(--ai-track,#d4d4d8)) 0 50%/100% 6px no-repeat}
+.dark .ai-value{--ai-track:#52525b}
+.ai-value::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:1.5px solid #71717a;box-shadow:0 1px 2px rgba(15,25,45,.2),0 4px 10px rgba(15,25,45,.14);cursor:grab;transition:transform .12s}
+.ai-value::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:1.5px solid #71717a;box-shadow:0 1px 2px rgba(15,25,45,.2),0 4px 10px rgba(15,25,45,.14);cursor:grab}
 .ai-value:active::-webkit-slider-thumb{transform:scale(1.12);cursor:grabbing}
 .ai-value:focus-visible{outline:none}
 .ai-value:focus-visible::-webkit-slider-thumb{outline:2px solid var(--ai-accent,#25765b);outline-offset:2px}

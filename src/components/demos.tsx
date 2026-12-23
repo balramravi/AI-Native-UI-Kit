@@ -167,7 +167,7 @@ export function JobToastDemo() {
       <button
         type="button"
         onClick={start}
-        className="h-10 rounded-xl bg-zinc-100 px-4 text-sm font-medium text-zinc-700 hover:text-zinc-950 dark:bg-zinc-800 dark:text-zinc-200"
+        className="h-10 rounded-xl border border-zinc-300 bg-white px-4 text-sm font-medium text-zinc-700 shadow-[0_1px_2px_rgba(15,25,45,.08)] hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-200"
       >
         Generate 4 images
       </button>

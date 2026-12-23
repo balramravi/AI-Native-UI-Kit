@@ -33,8 +33,8 @@ const variants = {
     "min-w-44 h-11 px-5 text-[15px] text-white bg-[linear-gradient(180deg,color-mix(in_oklab,var(--a)_88%,#fff),var(--a))] " +
     "shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_1px_2px_rgba(15,25,45,.12),0_6px_14px_rgba(15,25,45,.10)]",
   soft:
-    "min-w-36 h-10 px-4 text-sm bg-zinc-100 text-zinc-600 hover:text-zinc-900 shadow-[inset_0_1px_2px_rgba(15,25,45,.08)] " +
-    "dark:bg-zinc-800 dark:text-zinc-300 dark:hover:text-white",
+    "min-w-36 h-10 px-4 text-sm border border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-50 hover:text-zinc-900 shadow-[0_1px_2px_rgba(15,25,45,.08)] " +
+    "dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700 dark:hover:text-white",
 };
 
 /**

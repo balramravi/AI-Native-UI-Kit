@@ -84,7 +84,7 @@ export function RadioCards({
                 "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--a) " +
                 (on
                   ? "bg-white shadow-[0_0_0_2px_var(--a)] dark:bg-zinc-950"
-                  : "border border-zinc-400 bg-zinc-100 shadow-[inset_0_1px_2px_rgba(15,25,45,.12)] dark:border-zinc-500 dark:bg-zinc-800")
+                  : "border border-zinc-500 bg-white dark:border-zinc-500 dark:bg-zinc-800")
               }
             >
               <span
@@ -106,7 +106,7 @@ export function RadioCards({
                   <i
                     key={h}
                     style={{ height: h }}
-                    className={"w-1 rounded-sm " + (i < o.level! ? "bg-(--a)" : "bg-zinc-300 dark:bg-zinc-600")}
+                    className={"w-1 rounded-sm " + (i < o.level! ? "bg-(--a)" : "bg-zinc-400 dark:bg-zinc-600")}
                   />
                 ))}
               </span>

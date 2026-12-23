@@ -32,7 +32,7 @@ const defaultSummary = (n: number, total: number) =>
   n ? `${n} of ${total} sources` : "No sources: the AI answers from its training only";
 
 const box =
-  "grid size-[22px] shrink-0 place-items-center rounded-[7px] border border-zinc-400 bg-zinc-100 shadow-[inset_0_1px_2px_rgba(15,25,45,.12)] transition-[background,transform] duration-200 dark:border-zinc-500 dark:bg-zinc-800 " +
+  "grid size-[22px] shrink-0 place-items-center rounded-[7px] border border-zinc-500 bg-white shadow-[inset_0_1px_2px_rgba(15,25,45,.12)] transition-[background,transform] duration-200 dark:border-zinc-500 dark:bg-zinc-800 " +
   "group-active:scale-90 peer-checked:border-(--a) peer-checked:bg-(--a) peer-checked:shadow-none peer-indeterminate:border-(--a) peer-indeterminate:bg-(--a) peer-indeterminate:shadow-none " +
   "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--a) " +
   "after:hidden peer-checked:after:block peer-checked:after:h-[5px] peer-checked:after:w-2.5 peer-checked:after:-translate-y-px peer-checked:after:-rotate-45 peer-checked:after:border-b-2 peer-checked:after:border-l-2 peer-checked:after:border-white " +

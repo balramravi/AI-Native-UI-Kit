@@ -58,7 +58,7 @@ export function AgentSteps({ steps, title = "Plan", failureAction, className = "
               <span
                 className={
                   "block text-[13.5px] " +
-                  (s.status === "pending" ? "text-zinc-400" : "text-zinc-900 dark:text-zinc-100")
+                  (s.status === "pending" ? "text-zinc-500 dark:text-zinc-400" : "text-zinc-900 dark:text-zinc-100")
                 }
               >
                 {s.label}

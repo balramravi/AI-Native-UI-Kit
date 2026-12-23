@@ -25,8 +25,8 @@ export interface RangeSliderProps {
 
 const css = `
 .ai-range{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:28px;margin:0;background:transparent;pointer-events:none}
-.ai-range::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid rgba(15,25,45,.14);box-shadow:0 1px 2px rgba(15,25,45,.2),0 4px 10px rgba(15,25,45,.14);cursor:grab;transition:transform .12s}
-.ai-range::-moz-range-thumb{pointer-events:auto;width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid rgba(15,25,45,.14);box-shadow:0 1px 2px rgba(15,25,45,.2),0 4px 10px rgba(15,25,45,.14);cursor:grab}
+.ai-range::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:24px;height:24px;border-radius:50%;background:#fff;border:1.5px solid #71717a;box-shadow:0 1px 2px rgba(15,25,45,.2),0 4px 10px rgba(15,25,45,.14);cursor:grab;transition:transform .12s}
+.ai-range::-moz-range-thumb{pointer-events:auto;width:24px;height:24px;border-radius:50%;background:#fff;border:1.5px solid #71717a;box-shadow:0 1px 2px rgba(15,25,45,.2),0 4px 10px rgba(15,25,45,.14);cursor:grab}
 .ai-range:active::-webkit-slider-thumb{transform:scale(1.12);cursor:grabbing}
 .ai-range:focus-visible::-webkit-slider-thumb{outline:2px solid var(--ai-accent,#25765b);outline-offset:2px}
 .ai-range:focus-visible::-moz-range-thumb{outline:2px solid var(--ai-accent,#25765b);outline-offset:2px}
@@ -68,7 +68,7 @@ export function RangeSlider({
         </b>
       </div>
       <div className="relative h-7">
-        <span className="absolute inset-x-0 top-[11px] h-1.5 rounded-full bg-zinc-200 shadow-[inset_0_1px_2px_rgba(15,25,45,.15)] dark:bg-zinc-700" />
+        <span className="absolute inset-x-0 top-[11px] h-1.5 rounded-full bg-zinc-300 dark:bg-zinc-600" />
         {/* The fill stops at each thumb's centre, which sits 12px in from the track ends. */}
         <span
           className="absolute top-[11px] h-1.5 rounded-full bg-(--a)"
@@ -101,7 +101,7 @@ export function RangeSlider({
       {ticks > 0 && (
         <div aria-hidden="true" className="flex justify-between px-[11px]">
           {Array.from({ length: ticks }, (_, i) => (
-            <i key={i} className="h-[7px] w-0.5 rounded-[1px] bg-zinc-200 dark:bg-zinc-700" />
+            <i key={i} className="h-[7px] w-0.5 rounded-[1px] bg-zinc-300 dark:bg-zinc-600" />
           ))}
         </div>
       )}

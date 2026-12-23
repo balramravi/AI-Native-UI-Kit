@@ -70,7 +70,7 @@ export function SettingSwitch({
       <span
         aria-hidden="true"
         className={
-          "relative h-[30px] w-[50px] rounded-full bg-zinc-200 shadow-[inset_0_1px_3px_rgba(15,25,45,.18)] transition-colors duration-200 dark:bg-zinc-700 " +
+          "relative h-[30px] w-[50px] rounded-full bg-zinc-200 ring-1 ring-inset ring-zinc-500 transition-colors duration-200 dark:bg-zinc-700 dark:ring-zinc-500 peer-checked:ring-0 " +
           "peer-checked:bg-(--a) peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--a) " +
           "after:absolute after:top-[3px] after:left-[3px] after:size-6 after:rounded-full after:bg-white after:shadow-[0_1px_2px_rgba(15,25,45,.25),0_3px_6px_rgba(15,25,45,.12)] " +
           "after:transition-[transform,width] after:duration-300 after:ease-[cubic-bezier(.3,1.4,.5,1)] motion-reduce:after:transition-none " +
