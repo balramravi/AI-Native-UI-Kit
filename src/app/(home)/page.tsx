@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { AccentPicker } from "@/components/home/accent-picker";
 import { Gallery } from "@/components/home/gallery";
-import { HeroChat } from "@/components/home/hero-chat";
+import { PatternLoop } from "@/components/home/pattern-loop";
+import { serif } from "@/lib/fonts";
 
 const FIGMA_URL = "https://www.figma.com/community/file/1663731134425845282/ai-native-ui-kit";
 
@@ -21,7 +22,7 @@ function FigmaLogo() {
 const stats = [
   { n: "30", label: "live components" },
   { n: "6", label: "pattern families" },
-  { n: "2", label: "Figma and React" },
+  { n: "Figma", label: "+ React" },
 ];
 
 const families = [
@@ -85,58 +86,68 @@ const families = [
 export default function HomePage() {
   return (
     <main className="flex flex-1 flex-col">
-      {/* Hero: always dark, like the Figma kit's cover */}
-      <section aria-labelledby="hero-title" className="bg-[#0c1120] text-[#eef1f8]">
-        <div className="mx-auto grid max-w-[1400px] items-center gap-12 px-4 pt-12 pb-16 sm:px-7 lg:grid-cols-[1.15fr_.85fr] lg:pt-16 lg:pb-20">
-          <div>
-            <p className="font-mono text-[11px] font-medium tracking-[.14em] text-[#98a2bb] uppercase">
-              Open design system · Figma + React
-            </p>
-            <h1
-              id="hero-title"
-              className="mt-[18px] text-[clamp(50px,7.2vw,106px)] leading-[.9] font-normal tracking-[-.035em] uppercase"
+      {/* Hero: headline, then the pattern loop running live components */}
+      <section aria-labelledby="hero-title" className="relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(60%_60%_at_50%_0%,color-mix(in_oklab,var(--ai-accent)_14%,transparent),transparent)]"
+        />
+        <div className="relative mx-auto flex max-w-[1400px] flex-col items-center px-4 pt-16 pb-14 text-center sm:pt-24">
+          <a
+            href="#components"
+            className="inline-flex items-center gap-2 rounded-full border border-fd-border bg-fd-card/80 py-1 pr-3 pl-1 text-[13px] text-fd-muted-foreground backdrop-blur hover:text-fd-foreground"
+          >
+            <span className="rounded-full bg-(--ai-accent) px-2 py-0.5 text-[11px] font-medium text-white">New</span>
+            10 AI patterns, from citations to approvals
+            <ArrowRight className="size-3.5" aria-hidden="true" />
+          </a>
+          <h1
+            id="hero-title"
+            className="mt-7 max-w-[980px] text-[clamp(44px,7vw,92px)] leading-[.98] font-medium tracking-[-.04em] text-balance"
+          >
+            Design for{" "}
+            <em className={serif.className + " font-normal tracking-[-.02em] italic whitespace-nowrap text-(--ai-accent)"}>
+              AI-native
+            </em>{" "}
+            interfaces
+          </h1>
+          <p className="mt-6 max-w-[580px] text-[17px] leading-relaxed text-fd-muted-foreground">
+            An open design system for the moments classic UI kits miss: prompting, steering,
+            reviewing and trusting what an AI does. Designed in Figma, built in React and Tailwind.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-2.5">
+            <a
+              href="#components"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-fd-foreground px-5 text-sm font-medium text-fd-background transition hover:opacity-90"
             >
-              Design for
-              <br />
-              AI-native<span className="text-(--ai-accent) brightness-[1.35]">.</span>
-            </h1>
-            <p className="mt-6 max-w-[470px] text-base leading-relaxed text-[#98a2bb]">
-              An open design system for AI products. It covers the patterns AI interfaces need that
-              classic systems don&apos;t: starters, inputs, tuners, governors, trust builders and
-              identifiers. Designed in Figma, built in React and Tailwind.
-            </p>
-            <dl className="mt-7 flex flex-wrap gap-7">
-              {stats.map((s) => (
-                <div key={s.label} className="flex flex-col-reverse text-[13px] text-[#98a2bb]">
-                  <dt>{s.label}</dt>
-                  <dd className="text-3xl tracking-tight text-[#eef1f8]">{s.n}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-8 flex flex-wrap gap-2.5">
-              <a
-                href="#components"
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-[#eef1f8] px-5 text-sm font-medium text-[#0c1120]"
-              >
-                Try the components
-              </a>
-              <Link
-                href="/docs"
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-[#26304a] px-5 text-sm font-medium hover:bg-white/5"
-              >
-                Read the docs <ArrowRight className="size-3.5" aria-hidden="true" />
-              </Link>
-              <a
-                href={FIGMA_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-[#26304a] px-5 text-sm font-medium hover:bg-white/5"
-              >
-                <FigmaLogo /> Figma kit
-              </a>
-            </div>
+              Try the components
+            </a>
+            <Link
+              href="/docs"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-fd-border bg-fd-card px-5 text-sm font-medium hover:bg-fd-accent"
+            >
+              Read the docs <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
+            <a
+              href={FIGMA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-fd-border bg-fd-card px-5 text-sm font-medium hover:bg-fd-accent"
+            >
+              <FigmaLogo /> Figma kit
+            </a>
           </div>
-          <HeroChat />
+          <dl className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-1 text-[13px] text-fd-muted-foreground">
+            {stats.map((s) => (
+              <div key={s.label} className="flex gap-1.5">
+                <dd className="font-medium text-fd-foreground">{s.n}</dd>
+                <dt>{s.label}</dt>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-12 w-full text-left">
+            <PatternLoop />
+          </div>
         </div>
       </section>
 
@@ -202,32 +213,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Closing line */}
-      <section className="bg-[#0c1120] text-[#eef1f8]">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-end justify-between gap-8 px-4 py-20 sm:px-7">
-          <p className="text-[clamp(40px,6vw,80px)] leading-[.95] tracking-[-.03em] uppercase">
-            Good AI products
-            <br />
-            keep people <span className="text-(--ai-accent) brightness-[1.35]">in control.</span>
-          </p>
-          <div className="flex flex-wrap gap-2.5">
-            <Link
-              href="/docs"
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-[#eef1f8] px-5 text-sm font-medium text-[#0c1120]"
-            >
-              Get started <ArrowRight className="size-3.5" aria-hidden="true" />
-            </Link>
-            <a
-              href="https://balramravi.com/ainative"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-11 items-center gap-2 rounded-full border border-[#26304a] px-5 text-sm font-medium hover:bg-white/5"
-            >
-              The case study <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </section>
     </main>
   );
 }

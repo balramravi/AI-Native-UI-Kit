@@ -1,8 +1,9 @@
 import { ImageResponse } from 'next/og';
+import { Logo } from '@/components/logo';
 
 export const dynamic = 'force-static';
 
-export const alt = 'AI Native UI Kit — components for AI-native apps';
+export const alt = 'AI Native UI Kit — design for AI-native interfaces';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -15,9 +16,9 @@ export default function OpengraphImage() {
           height: '100%',
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'center',
-          padding: '80px',
-          background: '#0a0a0f',
+          justifyContent: 'space-between',
+          padding: '72px 80px',
+          background: '#0c1017',
           color: 'white',
           fontFamily: 'sans-serif',
         }}
@@ -25,61 +26,25 @@ export default function OpengraphImage() {
         <div
           style={{
             position: 'absolute',
-            top: -120,
-            left: -80,
-            width: 520,
-            height: 520,
+            top: -200,
+            right: -120,
+            width: 640,
+            height: 640,
             borderRadius: 9999,
-            background: 'radial-gradient(circle, #d946ef 0%, transparent 70%)',
-            opacity: 0.6,
+            background: 'radial-gradient(circle, rgba(255,255,255,0.10) 0%, transparent 70%)',
           }}
         />
-        <div
-          style={{
-            position: 'absolute',
-            bottom: -160,
-            right: -100,
-            width: 560,
-            height: 560,
-            borderRadius: 9999,
-            background: 'radial-gradient(circle, #3b82f6 0%, transparent 70%)',
-            opacity: 0.55,
-          }}
-        />
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 14,
-            fontSize: 26,
-            color: '#c4b5fd',
-            marginBottom: 24,
-          }}
-        >
-          Components for AI-native apps
+        <div style={{ display: 'flex', alignItems: 'center', gap: 18, fontSize: 30, fontWeight: 600 }}>
+          <Logo size={64} color="#ffffff" />
+          AI Native UI Kit
         </div>
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            fontSize: 82,
-            fontWeight: 800,
-            lineHeight: 1.05,
-            letterSpacing: '-0.03em',
-            maxWidth: 900,
-          }}
-        >
-          The UI kit for building AI-native interfaces
-        </div>
-        <div
-          style={{
-            marginTop: 32,
-            fontSize: 30,
-            color: '#a1a1aa',
-            maxWidth: 820,
-          }}
-        >
-          ai-native-ui.com
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <div style={{ fontSize: 84, fontWeight: 700, lineHeight: 1.02, letterSpacing: '-0.04em', maxWidth: 960 }}>
+            Design for AI-native interfaces
+          </div>
+          <div style={{ marginTop: 28, fontSize: 30, color: '#a1a1aa' }}>
+            30 live components · Figma + React · ai-native-ui.com
+          </div>
         </div>
       </div>
     ),
