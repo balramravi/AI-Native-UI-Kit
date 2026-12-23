@@ -1,0 +1,50 @@
+---
+title: Switch
+description: On and off settings whose note explains what each state means for your data.
+---
+
+<Preview>
+  <SettingSwitchDemo />
+</Preview>
+
+AI settings often decide what the model can see or remember. Give each state
+its own note, so people know what they're agreeing to before they flip it.
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/setting-switch.json
+```
+
+## Usage
+
+```tsx
+import { SettingSwitch } from "@/components/ui/setting-switch";
+
+<SettingSwitch
+  label="Remember this chat"
+  onDescription="Saved to memory for next time."
+  offDescription="Forgotten when you close it."
+  checked={remember}
+  onCheckedChange={setRemember}
+/>
+
+<SettingSwitch label="Web search" description="Turned off by your admin." disabled />
+```
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `label` | `ReactNode` | What the setting is. |
+| `onDescription` | `ReactNode` | Note while on. |
+| `offDescription` | `ReactNode` | Note while off. |
+| `description` | `ReactNode` | Fixed note, e.g. why it's disabled. Overrides the on/off notes. |
+| `checked` / `defaultChecked` | `boolean` | Controlled or initial state. |
+| `onCheckedChange` | `(checked: boolean) => void` | Fires on change. |
+| `disabled` | `boolean` | Disable the switch. |
+
+## Accessibility
+
+A native checkbox with `role="switch"`, so Space toggles it and screen readers
+announce it as a switch. The note updates in a live region.

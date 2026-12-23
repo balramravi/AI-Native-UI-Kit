@@ -1,0 +1,49 @@
+---
+title: Radio Group
+description: Choose a model by what it's good at, not by its name.
+---
+
+<Preview>
+  <RadioCards />
+</Preview>
+
+Model names mean little to most people. Describe each option by what it does
+well, and add a small meter for the trade-off, like speed.
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/radio-cards.json
+```
+
+## Usage
+
+```tsx
+import { RadioCards } from "@/components/ui/radio-cards";
+
+<RadioCards
+  label="Model"
+  options={[
+    { value: "fast", label: "Fast", description: "Quick drafts and everyday questions", level: 3, levelLabel: "Speed: high" },
+    { value: "balanced", label: "Balanced", description: "Good answers at a steady pace", level: 2, levelLabel: "Speed: medium" },
+    { value: "deep", label: "Deep", description: "Takes longer, thinks step by step", level: 1, levelLabel: "Speed: low" },
+  ]}
+  defaultValue="balanced"
+  onValueChange={setModel}
+/>;
+```
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `options` | `RadioCardOption[]` | `value`, `label`, `description`, and an optional `level` (1–3) with `levelLabel`. |
+| `value` / `defaultValue` | `string` | Controlled or initial value. |
+| `onValueChange` | `(value: string) => void` | Fires on change. |
+| `label` | `string` | Accessible name for the group. |
+| `name` | `string` | Form field name. Generated when omitted. |
+
+## Accessibility
+
+Native radio inputs, so arrow keys move the selection. Each meter has a spoken
+label, such as "Speed: high".

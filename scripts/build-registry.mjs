@@ -76,13 +76,90 @@ const registry = [
     dir: "src/components/ui/ai-button",
     dependencies: ["lucide-react"],
   },
+  {
+    name: "action-button",
+    title: "Button",
+    description: "A button for AI actions with idle, working and done states.",
+    dir: "src/components/ui/action-button",
+    dependencies: ["lucide-react"],
+  },
+  {
+    name: "icon-button",
+    title: "Icon Button",
+    description: "Compact actions with a caption that confirms what happened, and a pressed state.",
+    dir: "src/components/ui/icon-button",
+    dependencies: [],
+  },
+  {
+    name: "segmented-control",
+    title: "Button Group",
+    description: "One choice from a few, with a sliding indicator and a hint.",
+    dir: "src/components/ui/segmented-control",
+    dependencies: [],
+  },
+  {
+    name: "setting-switch",
+    title: "Switch",
+    description: "An on/off setting whose note explains what each state means.",
+    dir: "src/components/ui/setting-switch",
+    dependencies: [],
+  },
+  {
+    name: "checkbox-group",
+    title: "Checkbox",
+    description: "A checklist with a parent box that shows a mixed state.",
+    dir: "src/components/ui/checkbox-group",
+    dependencies: [],
+  },
+  {
+    name: "radio-cards",
+    title: "Radio Group",
+    description: "Choose between options by what each is good at, with a level meter.",
+    dir: "src/components/ui/radio-cards",
+    dependencies: [],
+  },
+  {
+    name: "tone-mixer",
+    title: "Tone Mixer",
+    description: "Vertical faders that shape an answer's tone, with a live sample.",
+    dir: "src/components/ui/tone-mixer",
+    dependencies: [],
+  },
+  {
+    name: "range-slider",
+    title: "Range Slider",
+    description: "A two-thumb slider for a lower and an upper limit.",
+    dir: "src/components/ui/range-slider",
+    dependencies: [],
+  },
+  {
+    name: "value-slider",
+    title: "Value Slider",
+    description: "One value with a live dot preview and a plain-words reading.",
+    dir: "src/components/ui/value-slider",
+    dependencies: [],
+  },
+  {
+    name: "reveal-content",
+    title: "Reveal",
+    description: "Blurs sensitive output until the person chooses to see it.",
+    dir: "src/components/ui/reveal-content",
+    dependencies: ["lucide-react"],
+  },
+  {
+    name: "voice-switch",
+    title: "Voice Switch",
+    description: "A voice-mode switch with a live level meter.",
+    dir: "src/components/ui/voice-switch",
+    dependencies: [],
+  },
 ];
 
 const items = [];
 
 for (const entry of registry) {
   const absDir = join(root, entry.dir);
-  const files = readdirSync(absDir).map((filename) => {
+  const files = readdirSync(absDir).sort().map((filename) => {
     const target = `components/ui/${entry.name}/${filename}`;
     return {
       path: target,

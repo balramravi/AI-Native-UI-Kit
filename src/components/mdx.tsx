@@ -12,6 +12,19 @@ import { InlineAction } from '@/components/ui/inline-action';
 import { FollowUp } from '@/components/ui/follow-up';
 import { AttachmentComposer } from '@/components/ui/attachment-composer';
 import { PrivateComposer } from '@/components/ui/private-composer';
+import { CheckboxGroup } from '@/components/ui/checkbox-group';
+import { RadioCards } from '@/components/ui/radio-cards';
+import { ToneMixer } from '@/components/ui/tone-mixer';
+import { RangeSlider } from '@/components/ui/range-slider';
+import { ValueSlider } from '@/components/ui/value-slider';
+import { RevealContent } from '@/components/ui/reveal-content';
+import {
+  ActionButtonDemo,
+  IconButtonDemo,
+  SegmentedControlDemo,
+  SettingSwitchDemo,
+  VoiceSwitchDemo,
+} from '@/components/demos';
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
@@ -30,6 +43,17 @@ export function getMDXComponents(components?: MDXComponents) {
     FollowUp,
     AttachmentComposer,
     PrivateComposer,
+    CheckboxGroup,
+    RadioCards,
+    ToneMixer,
+    RangeSlider,
+    ValueSlider,
+    RevealContent,
+    ActionButtonDemo,
+    IconButtonDemo,
+    SegmentedControlDemo,
+    SettingSwitchDemo,
+    VoiceSwitchDemo,
     ...components,
   } satisfies MDXComponents;
 }

@@ -1,0 +1,48 @@
+---
+title: Checkbox
+description: Pick what the AI may search, with a parent box that shows a mixed state.
+---
+
+<Preview>
+  <CheckboxGroup />
+</Preview>
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/checkbox-group.json
+```
+
+## Usage
+
+```tsx
+import { CheckboxGroup } from "@/components/ui/checkbox-group";
+
+<CheckboxGroup
+  allLabel="All sources"
+  options={[
+    { value: "docs", label: "Company docs", description: "Wikis, specs and policies" },
+    { value: "chat", label: "Team chat", description: "Channels you belong to" },
+    { value: "web", label: "The web", description: "Public pages, cited" },
+  ]}
+  defaultValue={["docs", "chat"]}
+  onValueChange={(sources) => setSources(sources)}
+/>;
+```
+
+Clearing every box is a real choice too: the default summary says the AI will
+answer from its training only. Pass `summary` to change that text.
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `options` | `CheckboxOption[]` | `value`, `label` and an optional `description`. |
+| `allLabel` | `ReactNode` | Label for the parent box. |
+| `value` / `defaultValue` | `string[]` | Controlled or initial selection. |
+| `onValueChange` | `(value: string[]) => void` | Fires on change. |
+| `summary` | `(selected, total) => string` | Text under the list. Return `""` to hide it. |
+
+## Accessibility
+
+The parent box uses the native `indeterminate` state and `aria-checked="mixed"`.

@@ -47,6 +47,61 @@
       "name": "ai-button",
       "title": "AI Button",
       "description": "A gradient call-to-action button for AI-powered actions."
+    },
+    {
+      "name": "action-button",
+      "title": "Button",
+      "description": "A button for AI actions with idle, working and done states."
+    },
+    {
+      "name": "icon-button",
+      "title": "Icon Button",
+      "description": "Compact actions with a caption that confirms what happened, and a pressed state."
+    },
+    {
+      "name": "segmented-control",
+      "title": "Button Group",
+      "description": "One choice from a few, with a sliding indicator and a hint."
+    },
+    {
+      "name": "setting-switch",
+      "title": "Switch",
+      "description": "An on/off setting whose note explains what each state means."
+    },
+    {
+      "name": "checkbox-group",
+      "title": "Checkbox",
+      "description": "A checklist with a parent box that shows a mixed state."
+    },
+    {
+      "name": "radio-cards",
+      "title": "Radio Group",
+      "description": "Choose between options by what each is good at, with a level meter."
+    },
+    {
+      "name": "tone-mixer",
+      "title": "Tone Mixer",
+      "description": "Vertical faders that shape an answer's tone, with a live sample."
+    },
+    {
+      "name": "range-slider",
+      "title": "Range Slider",
+      "description": "A two-thumb slider for a lower and an upper limit."
+    },
+    {
+      "name": "value-slider",
+      "title": "Value Slider",
+      "description": "One value with a live dot preview and a plain-words reading."
+    },
+    {
+      "name": "reveal-content",
+      "title": "Reveal",
+      "description": "Blurs sensitive output until the person chooses to see it."
+    },
+    {
+      "name": "voice-switch",
+      "title": "Voice Switch",
+      "description": "A voice-mode switch with a live level meter."
     }
   ]
 }

@@ -5,7 +5,7 @@ export const docsContentRoute = '/llms.mdx/docs';
 
 // GitHub info for the project.
 export const gitConfig = {
-  user: 'cristianomessi',
-  repo: 'ai-native-ui-kit',
+  user: 'balramravi',
+  repo: 'AI-Native-UI-Kit',
   branch: 'main',
 };

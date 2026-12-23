@@ -1,0 +1,51 @@
+---
+title: Button Group
+description: One choice from a few, with a sliding indicator and a note that shows the result.
+---
+
+<Preview>
+  <SegmentedControlDemo />
+</Preview>
+
+Use it for a small set of mutually exclusive options, like response length.
+Each option can carry a `hint` that explains what picking it means.
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/segmented-control.json
+```
+
+## Usage
+
+```tsx
+import { SegmentedControl } from "@/components/ui/segmented-control";
+
+<SegmentedControl
+  label="Response length"
+  options={[
+    { value: "short", label: "Short", hint: "about 50 words" },
+    { value: "balanced", label: "Balanced", hint: "about 150 words" },
+    { value: "detailed", label: "Detailed", hint: "400+ words" },
+  ]}
+  defaultValue="balanced"
+  onValueChange={(v) => setLength(v)}
+/>;
+```
+
+Anything you pass as `children` renders under the control, above the hint. The
+demo above uses it for the bars that preview answer length.
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `options` | `SegmentOption[]` | `value`, `label` and an optional `hint`. |
+| `value` / `defaultValue` | `string` | Controlled or initial value. Defaults to the middle option. |
+| `onValueChange` | `(value: string) => void` | Fires when the choice changes. |
+| `label` | `ReactNode` | Visible label, also the group's accessible name. |
+| `children` | `ReactNode` | Extra content under the control. |
+
+## Accessibility
+
+It's a `radiogroup`: Tab moves into the group, and the arrow keys change the choice.

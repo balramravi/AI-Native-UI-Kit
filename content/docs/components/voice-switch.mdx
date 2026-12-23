@@ -1,0 +1,42 @@
+---
+title: Voice Switch
+description: A voice-mode switch with a level meter, so no one talks to a dead button.
+---
+
+<Preview>
+  <VoiceSwitchDemo />
+</Preview>
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/voice-switch.json
+```
+
+## Usage
+
+```tsx
+import { VoiceSwitch } from "@/components/ui/voice-switch";
+
+<VoiceSwitch checked={listening} onCheckedChange={setListening} level={micLevel} />;
+```
+
+Pass the live mic `level` (0–1), for example from a Web Audio `AnalyserNode`.
+Without it, the meter animates on its own while on, which is handy for demos.
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `label` | `ReactNode` | Defaults to `"Voice mode"`. |
+| `onDescription` / `offDescription` | `ReactNode` | Note in each state. |
+| `checked` / `defaultChecked` | `boolean` | Controlled or initial state. |
+| `onCheckedChange` | `(checked: boolean) => void` | Fires on change. |
+| `level` | `number` | Live input level, 0–1. |
+| `bars` | `number` | Bars in the meter. Defaults to `15`. |
+| `disabled` | `boolean` | Disable the switch. |
+
+## Accessibility
+
+A native checkbox with `role="switch"`; the status note is a live region. The
+meter is decorative and hidden from screen readers.

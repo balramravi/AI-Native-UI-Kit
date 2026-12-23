@@ -1,0 +1,47 @@
+---
+title: Value Slider
+description: One value with a live preview of what it changes, and a plain-words reading.
+---
+
+<Preview>
+  <ValueSlider />
+</Preview>
+
+Numbers like "temperature 0.7" don't mean much on their own. The dot preview
+spreads out as the value rises, and the reading says it in words.
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/value-slider.json
+```
+
+## Usage
+
+```tsx
+import { ValueSlider } from "@/components/ui/value-slider";
+
+<ValueSlider
+  label="Creativity"
+  defaultValue={40}
+  unit="%"
+  describe={(v) => (v < 34 ? "Predictable" : v < 67 ? "Balanced" : "Surprising")}
+  onValueChange={(v) => setTemperature(v / 100)}
+/>;
+```
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `label` | `ReactNode` | Label, also the slider's name when it's a string. |
+| `min` / `max` / `step` | `number` | Bounds and step. Defaults `0`, `100`, `1`. |
+| `value` / `defaultValue` | `number` | Controlled or initial value. |
+| `onValueChange` | `(value: number) => void` | Fires on change. |
+| `unit` | `string` | Shown after the number. Defaults to `"%"`. |
+| `describe` | `(value: number) => string` | Plain-words reading under the slider. |
+| `preview` | `boolean` | Show the dot preview. Defaults to `true`. |
+
+## Accessibility
+
+The reading is also set as `aria-valuetext`, e.g. "40%, Balanced".

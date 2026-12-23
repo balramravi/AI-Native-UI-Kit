@@ -1,0 +1,48 @@
+---
+title: Range Slider
+description: Set a lower and an upper limit in one control.
+---
+
+<Preview>
+  <RangeSlider />
+</Preview>
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/range-slider.json
+```
+
+## Usage
+
+```tsx
+import { RangeSlider } from "@/components/ui/range-slider";
+
+<RangeSlider
+  label="Answer length"
+  min={0}
+  max={800}
+  step={20}
+  defaultValue={[120, 400]}
+  onValueChange={([min, max]) => setLength({ min, max })}
+/>;
+```
+
+The thumbs can't cross: `minGap` keeps them at least that far apart.
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `label` | `ReactNode` | Label above the track. |
+| `min` / `max` / `step` | `number` | Track bounds and step. Defaults `0`, `800`, `20`. |
+| `minGap` | `number` | Smallest distance between the ends. Defaults to `40`. |
+| `value` / `defaultValue` | `[number, number]` | Controlled or initial range. |
+| `onValueChange` | `(value: [number, number]) => void` | Fires on change. |
+| `format` | `(low, high) => string` | Readout text. Defaults to `"120 – 400 words"`. |
+| `thumbLabels` | `[string, string]` | Accessible names for the two thumbs. |
+| `ticks` | `number` | Tick marks under the track. `0` hides them. |
+
+## Accessibility
+
+Two native range inputs, each with its own name, so both ends work with the keyboard.

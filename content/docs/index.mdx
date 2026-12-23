@@ -31,10 +31,121 @@ export default function Page() {
 
 ## Components
 
+### Patterns
+
 <Cards>
   <Card
     title="Prompt Composer"
     href="/docs/components/prompt-composer"
-    description="Chat input with context, attach, research, source & model selectors, mic, and send."
+    description="A polished chat/prompt composer — context pill, auto-growing input, attach, research toggle, source & model selectors, mic, and send."
+  />
+  <Card
+    title="Private Composer"
+    href="/docs/components/private-composer"
+    description="A dark, compact prompt composer with a private-mode toggle."
+  />
+  <Card
+    title="Attachment Composer"
+    href="/docs/components/attachment-composer"
+    description="A composer that shows attached files as removable chips."
+  />
+  <Card
+    title="Follow-up Suggestions"
+    href="/docs/components/follow-up"
+    description="A compact follow-up input with clickable suggestion chips."
+  />
+  <Card
+    title="Inline Action"
+    href="/docs/components/inline-action"
+    description="A block of content with a floating contextual AI action."
+  />
+  <Card
+    title="Response Actions"
+    href="/docs/components/response-actions"
+    description="A change-response menu plus a feedback toolbar for AI answers."
+  />
+  <Card
+    title="Parameters"
+    href="/docs/components/parameters"
+    description="A panel of sliders and a seed field for tuning generation parameters."
+  />
+  <Card
+    title="Caveat"
+    href="/docs/components/caveat"
+    description="A disclaimer banner that warns users about AI limitations."
+  />
+  <Card
+    title="AI Button"
+    href="/docs/components/ai-button"
+    description="A gradient call-to-action button for AI-powered actions."
+  />
+</Cards>
+
+### Controls
+
+The controls read one CSS variable for their accent colour, `--ai-accent`.
+Set it once in your global CSS:
+
+```css
+:root {
+  --ai-accent: #25765b;
+}
+```
+
+<Cards>
+  <Card
+    title="Button"
+    href="/docs/components/action-button"
+    description="A button for AI actions with idle, working and done states, plus a soft and a disabled style."
+  />
+  <Card
+    title="Icon Button"
+    href="/docs/components/icon-button"
+    description="Compact actions with a visible caption that says what happened, and a clear pressed state."
+  />
+  <Card
+    title="Button Group"
+    href="/docs/components/segmented-control"
+    description="One choice from a few, with a sliding indicator and a note that shows the result."
+  />
+  <Card
+    title="Switch"
+    href="/docs/components/setting-switch"
+    description="On and off settings whose note explains what each state means for your data."
+  />
+  <Card
+    title="Checkbox"
+    href="/docs/components/checkbox-group"
+    description="Pick what the AI may search, with a parent box that shows a mixed state."
+  />
+  <Card
+    title="Radio Group"
+    href="/docs/components/radio-cards"
+    description="Choose a model by what it's good at, not by its name."
+  />
+  <Card
+    title="Tone Mixer"
+    href="/docs/components/tone-mixer"
+    description="Faders that shape how an answer sounds, with a live sample that rewrites as you move them."
+  />
+  <Card
+    title="Range Slider"
+    href="/docs/components/range-slider"
+    description="Set a lower and an upper limit in one control."
+  />
+  <Card
+    title="Value Slider"
+    href="/docs/components/value-slider"
+    description="One value with a live preview of what it changes, and a plain-words reading."
+  />
+  <Card
+    title="Reveal"
+    href="/docs/components/reveal-content"
+    description="Sensitive output stays hidden until the person chooses to see it."
+  />
+  <Card
+    title="Voice Switch"
+    href="/docs/components/voice-switch"
+    description="A voice-mode switch with a level meter, so no one talks to a dead button."
   />
 </Cards>

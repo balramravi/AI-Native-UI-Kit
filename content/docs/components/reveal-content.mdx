@@ -1,0 +1,44 @@
+---
+title: Reveal
+description: Sensitive output stays hidden until the person chooses to see it.
+---
+
+<Preview>
+  <RevealContent />
+</Preview>
+
+Some answers are fine to give but not to spring on someone: medical detail,
+violence, spoilers. Blur them, say why, and let the person decide.
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/reveal-content.json
+```
+
+## Usage
+
+```tsx
+import { RevealContent } from "@/components/ui/reveal-content";
+
+<RevealContent title="Medical detail hidden" reason="This answer describes a procedure.">
+  {answer}
+</RevealContent>;
+```
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` | `ReactNode` | The sensitive content. |
+| `title` | `ReactNode` | Headline on the cover. |
+| `reason` | `ReactNode` | Why it's hidden, in one line. |
+| `hiddenNote` / `shownNote` | `ReactNode` | Note next to the button in each state. |
+| `revealLabel` / `hideLabel` | `string` | Button labels. |
+| `open` / `defaultOpen` | `boolean` | Controlled or initial state. |
+| `onOpenChange` | `(open: boolean) => void` | Fires on change. |
+
+## Accessibility
+
+While hidden, the content is `inert` and `aria-hidden`, so it can't be reached by
+keyboard or read aloud. The button uses `aria-expanded`.

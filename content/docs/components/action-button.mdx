@@ -1,0 +1,52 @@
+---
+title: Button
+description: A button for AI actions with idle, working and done states, plus a soft and a disabled style.
+---
+
+<Preview>
+  <ActionButtonDemo />
+</Preview>
+
+AI actions take a while. While the button is working it says so and can't be
+pressed twice; when the work is done it confirms, then settles back.
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/action-button.json
+```
+
+## Usage
+
+Return a promise from `onClick` and the button tracks it for you:
+
+```tsx
+import { ActionButton } from "@/components/ui/action-button";
+
+<ActionButton onClick={() => generate()}>Generate</ActionButton>;
+```
+
+Or drive the state yourself:
+
+```tsx
+<ActionButton status={isPending ? "working" : "idle"} onClick={start} />
+```
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` | `ReactNode` | Idle label. Defaults to `"Generate"`. |
+| `variant` | `"primary" \| "soft"` | Solid accent button or a quieter one. |
+| `onClick` | `(e) => void \| Promise<unknown>` | Return a promise to show the working and done states. |
+| `status` | `"idle" \| "working" \| "done"` | Controlled state. Omit to track the promise. |
+| `workingLabel` | `ReactNode` | Label while working. Defaults to `"Generating…"`. |
+| `doneLabel` | `ReactNode` | Label when done. Defaults to `"Done"`. |
+| `doneDuration` | `number` | How long the done state shows, in ms. Defaults to `1600`. |
+| `icon` | `ReactNode` | Leading icon. `null` hides it. |
+| `...button` | `ButtonHTMLAttributes` | All native button props, including `disabled`. |
+
+## Accessibility
+
+- `aria-busy` is set while working, and clicks are ignored until it finishes.
+- The label changes in place, so screen readers hear "Generating…" then "Done".

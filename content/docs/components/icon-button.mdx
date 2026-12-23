@@ -1,0 +1,57 @@
+---
+title: Icon Button
+description: Compact actions with a visible caption that says what happened, and a clear pressed state.
+---
+
+<Preview>
+  <IconButtonDemo />
+</Preview>
+
+Icon-only buttons are easy to misread. Each one here keeps a caption, and the
+caption changes to confirm what the click did: "Copied", "Pinned", "Resume".
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/icon-button.json
+```
+
+## Usage
+
+```tsx
+import { Copy, Pin, Play, Square } from "lucide-react";
+import { IconButton } from "@/components/ui/icon-button";
+
+// One-shot action with a confirmation
+<IconButton icon={<Copy />} label="Copy" flashLabel="Copied" onClick={copy} />
+
+// Toggle
+<IconButton icon={<Pin />} label="Pin" pressedLabel="Pinned" toggle />
+
+// Stop / resume while generating
+<IconButton
+  icon={<Square fill="currentColor" />}
+  pressedIcon={<Play fill="currentColor" />}
+  label="Stop"
+  pressedLabel="Resume"
+  toggle
+  pulse
+  onPressedChange={(stopped) => (stopped ? stop() : resume())}
+/>
+```
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `icon` | `ReactNode` | The icon. |
+| `label` | `string` | Visible caption and accessible name. |
+| `flashLabel` | `string` | Caption shown briefly after a click, e.g. `"Copied"`. |
+| `toggle` | `boolean` | Make it a toggle with `aria-pressed`. |
+| `pressed` / `defaultPressed` | `boolean` | Controlled or initial pressed state. |
+| `onPressedChange` | `(pressed: boolean) => void` | Fires when a toggle changes. |
+| `pressedLabel` | `string` | Caption and name while pressed. |
+| `pressedIcon` | `ReactNode` | Icon while pressed. |
+| `pulse` | `boolean` | Pulse a ring while not pressed, e.g. while generating. |
+| `hideLabel` | `boolean` | Hide the caption visually; it's still announced. |
+| `onClick` | `() => void` | Click handler. |

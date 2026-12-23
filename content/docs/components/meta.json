@@ -2,6 +2,7 @@
   "title": "Components",
   "defaultOpen": true,
   "pages": [
+    "---Patterns---",
     "prompt-composer",
     "private-composer",
     "attachment-composer",
@@ -10,6 +11,18 @@
     "response-actions",
     "parameters",
     "caveat",
-    "ai-button"
+    "ai-button",
+    "---Controls---",
+    "action-button",
+    "icon-button",
+    "segmented-control",
+    "setting-switch",
+    "checkbox-group",
+    "radio-cards",
+    "tone-mixer",
+    "range-slider",
+    "value-slider",
+    "reveal-content",
+    "voice-switch"
   ]
 }

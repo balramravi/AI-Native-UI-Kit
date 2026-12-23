@@ -1,0 +1,51 @@
+---
+title: Tone Mixer
+description: Faders that shape how an answer sounds, with a live sample that rewrites as you move them.
+---
+
+<Preview>
+  <ToneMixer />
+</Preview>
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/tone-mixer.json
+```
+
+## Usage
+
+```tsx
+import { ToneMixer } from "@/components/ui/tone-mixer";
+
+<ToneMixer
+  channels={[
+    { id: "warmth", label: "Warmth", value: 70 },
+    { id: "creativity", label: "Creativity", value: 45 },
+    { id: "detail", label: "Detail", value: 25 },
+  ]}
+  onChange={(values) => setTone(values)}
+/>;
+```
+
+The default sample is built from `warmth`, `creativity` and `detail`. For other
+channels, pass your own `preview`, or `null` to hide it:
+
+```tsx
+<ToneMixer
+  channels={[{ id: "formal", label: "Formal", value: 50 }]}
+  preview={({ formal }) => (formal > 50 ? "Dear team," : "Hey team!")}
+/>
+```
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `channels` | `ToneChannel[]` | Faders: `id`, `label` and a 0–100 `value`. |
+| `onChange` | `(values: Record<string, number>) => void` | Fires on every move. |
+| `preview` | `(values) => string \| null` | Builds the live sample. `null` hides it. |
+
+## Accessibility
+
+Each fader is a native range input with its own label; arrow keys adjust it.
