@@ -5,6 +5,13 @@ import { ArrowUpRight, Search } from "lucide-react";
 import { useMemo, useState, type ReactNode } from "react";
 import { ComposerDemo } from "@/components/composer-demo";
 import {
+  ActionApprovalDemo,
+  AgentStepsDemo,
+  AIBadgeDemo,
+  AnswerSkeletonDemo,
+  CommandMenuDemo,
+  JobToastDemo,
+  ReasoningDisclosureDemo,
   ActionButtonDemo,
   IconButtonDemo,
   SegmentedControlDemo,
@@ -12,6 +19,9 @@ import {
   VoiceSwitchDemo,
 } from "@/components/demos";
 import { AIButton } from "@/components/ui/ai-button";
+import { AnswerCompare } from "@/components/ui/answer-compare";
+import { SourceCitations } from "@/components/ui/source-citations";
+import { StreamControl } from "@/components/ui/stream-control";
 import { AttachmentComposer } from "@/components/ui/attachment-composer";
 import { Caveat } from "@/components/ui/caveat";
 import { CheckboxGroup } from "@/components/ui/checkbox-group";
@@ -26,7 +36,7 @@ import { RevealContent } from "@/components/ui/reveal-content";
 import { ToneMixer } from "@/components/ui/tone-mixer";
 import { ValueSlider } from "@/components/ui/value-slider";
 
-type Family = "Controls" | "Starters" | "Inputs" | "Tuners" | "Trust builders" | "Identifiers";
+type Family = "Controls" | "Starters" | "Inputs" | "Tuners" | "Governors" | "Trust builders" | "Identifiers";
 
 interface Item {
   slug: string;
@@ -51,6 +61,8 @@ const items: Item[] = [
   { slug: "value-slider", name: "Value slider", family: "Controls", isNew: true, desc: "One value with a live preview of what it changes.", hint: "Higher spreads the ideas out", keywords: "slider creativity temperature preview dots", demo: <ValueSlider /> },
   { slug: "reveal-content", name: "Reveal", family: "Controls", isNew: true, desc: "Sensitive output stays hidden until the person chooses to see it.", hint: "Reveal it, then hide it again", keywords: "reveal blur sensitive content safety", demo: <RevealContent /> },
   { slug: "voice-switch", name: "Voice switch", family: "Controls", isNew: true, desc: "A switch that shows the mic is live, so no one talks to a dead button.", hint: "Turn it on to see the meter", keywords: "voice mode switch microphone meter", demo: <VoiceSwitchDemo /> },
+  { slug: "answer-skeleton", name: "Answer skeleton", family: "Controls", isNew: true, desc: "A loading placeholder that says what the model is doing.", hint: "Stages change as it loads", keywords: "skeleton loading placeholder shimmer", demo: <AnswerSkeletonDemo /> },
+  { slug: "job-toast", name: "Job toast", family: "Controls", isNew: true, desc: "A notice for background AI work with progress and actions.", hint: "Start a job", keywords: "toast notification background progress", demo: <JobToastDemo /> },
   { slug: "prompt-composer", name: "Prompt composer", family: "Starters", desc: "Chat input with context, attach, research, sources, voice and send.", hint: "Type and press Enter", keywords: "prompt composer chat input", demo: <ComposerDemo /> },
   { slug: "private-composer", name: "Private composer", family: "Trust builders", desc: "A compact dark composer with a private mode that keeps chats out of memory.", hint: "Turn on private mode", keywords: "private composer incognito", demo: <PrivateComposer source="Web" /> },
   { slug: "attachment-composer", name: "Attachment composer", family: "Tuners", desc: "Attached files show as chips, so people see exactly what the AI will read.", hint: "Add and remove files", keywords: "attachment composer files upload", demo: <AttachmentComposer /> },
@@ -60,6 +72,14 @@ const items: Item[] = [
   { slug: "parameters", name: "Parameters", family: "Tuners", desc: "Constraints people can set before they generate, in plain words.", hint: "Drag the sliders", keywords: "parameters sliders seed", demo: <Parameters /> },
   { slug: "caveat", name: "Caveat", family: "Trust builders", desc: "An honest note about what the model can get wrong.", hint: "Read it before you trust it", keywords: "caveat disclaimer warning", demo: <Caveat learnMoreHref="/docs/components/caveat" /> },
   { slug: "ai-button", name: "AI button", family: "Identifiers", desc: "A distinct call to action that tells people this step uses AI.", hint: "Click it", keywords: "ai button gradient cta", demo: <AIButton /> },
+  { slug: "command-menu", name: "Command menu", family: "Inputs", isNew: true, desc: "A searchable list of AI actions that can hand the query to the AI.", hint: "Type, then use arrow keys", keywords: "command palette search cmdk actions", demo: <CommandMenuDemo /> },
+  { slug: "answer-compare", name: "Answer compare", family: "Inputs", isNew: true, desc: "Answer drafts in tabs to compare and keep one.", hint: "Switch drafts, keep one", keywords: "compare drafts versions branch regenerate", demo: <AnswerCompare /> },
+  { slug: "source-citations", name: "Source citations", family: "Trust builders", isNew: true, desc: "Numbered citation markers that open the supporting passage.", hint: "Select a number", keywords: "citations sources evidence references", demo: <SourceCitations /> },
+  { slug: "reasoning-disclosure", name: "Reasoning disclosure", family: "Trust builders", isNew: true, desc: "A collapsible summary of the model's reasoning steps.", hint: "Open the steps", keywords: "reasoning thinking chain of thought accordion", demo: <ReasoningDisclosureDemo /> },
+  { slug: "agent-steps", name: "Agent steps", family: "Governors", isNew: true, desc: "An agent's plan with the status of each step.", hint: "Watch the plan run", keywords: "agent plan steps progress", demo: <AgentStepsDemo /> },
+  { slug: "action-approval", name: "Action approval", family: "Governors", isNew: true, desc: "Review and approve the actions an AI wants to take.", hint: "Untick, then approve", keywords: "approval human in the loop review confirm", demo: <ActionApprovalDemo /> },
+  { slug: "stream-control", name: "Stop & steer", family: "Governors", isNew: true, desc: "Pause a streaming answer and correct its direction.", hint: "Pause it mid-answer", keywords: "stop pause steer interrupt stream", demo: <StreamControl /> },
+  { slug: "ai-badge", name: "AI badge", family: "Identifiers", isNew: true, desc: "A label for AI-made content with a short explanation.", hint: "Hover or focus a badge", keywords: "badge label generated disclosure", demo: <AIBadgeDemo /> },
 ];
 
 const families = ["All", ...new Set(items.map((i) => i.family))] as const;
@@ -125,8 +145,8 @@ export function Gallery() {
           const n = items.indexOf(item) + 1;
           const href = `/docs/components/${item.slug}`;
           return (
-            <article key={item.slug}>
-              <div className="flex min-h-[380px] flex-col rounded-[22px] border border-fd-border bg-fd-card p-3.5">
+            <article key={item.slug} className="flex min-w-0 flex-col">
+              <div className="flex min-h-[380px] flex-1 flex-col rounded-[22px] border border-fd-border bg-fd-card p-3.5">
                 <div className="flex items-center justify-between font-mono text-[11px] font-medium tracking-widest text-fd-muted-foreground uppercase">
                   <span>
                     {String(n).padStart(2, "0")} / {item.family}
@@ -137,7 +157,7 @@ export function Gallery() {
                     </span>
                   )}
                 </div>
-                <div className="grid flex-1 place-items-center px-1.5 py-5 [&>*]:max-w-[340px]">{item.demo}</div>
+                <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)] place-items-center px-1.5 py-5 [&>*]:max-w-[340px]">{item.demo}</div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs text-fd-muted-foreground">{item.hint}</span>
                   <Link
@@ -154,7 +174,6 @@ export function Gallery() {
                   {item.name}
                 </Link>
               </h3>
-              <p className="mx-1 mt-1 text-[13.5px] leading-normal text-fd-muted-foreground">{item.desc}</p>
             </article>
           );
         })}

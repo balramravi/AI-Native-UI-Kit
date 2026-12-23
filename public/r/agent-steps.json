@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-steps",
+  "type": "registry:component",
+  "title": "Agent Steps",
+  "description": "An agent's plan with the status of each step.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/agent-steps/index.tsx",
+      "target": "components/ui/agent-steps/index.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\n\nimport { Check, Loader2, X } from \"lucide-react\";\nimport type { ReactNode } from \"react\";\n\nexport type StepStatus = \"pending\" | \"running\" | \"done\" | \"failed\";\n\nexport interface AgentStep {\n  id: string;\n  label: ReactNode;\n  status: StepStatus;\n  /** One line about the result, e.g. \"Found 12 tickets\". */\n  detail?: ReactNode;\n}\n\nexport interface AgentStepsProps {\n  steps: AgentStep[];\n  /** Heading above the list. */\n  title?: ReactNode;\n  /** Shown when a step failed, e.g. a retry button. */\n  failureAction?: ReactNode;\n  className?: string;\n}\n\nconst dot: Record<StepStatus, string> = {\n  pending: \"border border-zinc-300 bg-white dark:border-zinc-600 dark:bg-zinc-900\",\n  running: \"bg-[color-mix(in_oklab,var(--a)_16%,transparent)] text-(--a) dark:text-[color-mix(in_oklab,var(--a)_55%,white)]\",\n  done: \"bg-(--a) text-white\",\n  failed: \"bg-red-600 text-white\",\n};\n\n/**\n * The plan an agent is following, step by step, with what each step found.\n * People can see what's happening and where it went wrong.\n */\nexport function AgentSteps({ steps, title = \"Plan\", failureAction, className = \"\" }: AgentStepsProps) {\n  const done = steps.filter((s) => s.status === \"done\").length;\n  const failed = steps.some((s) => s.status === \"failed\");\n\n  return (\n    <div className={\"[--a:var(--ai-accent,#25765b)] w-full max-w-[340px] \" + className}>\n      <div className=\"mb-3 flex items-baseline justify-between\">\n        <b className=\"text-sm font-medium text-zinc-900 dark:text-zinc-100\">{title}</b>\n        <span aria-live=\"polite\" className=\"font-mono text-[11px] text-zinc-500\">\n          {failed ? \"Stopped\" : `${done} of ${steps.length} done`}\n        </span>\n      </div>\n      <ol className=\"relative grid gap-3.5\">\n        <span aria-hidden=\"true\" className=\"absolute top-2 bottom-2 left-[10px] w-px bg-zinc-200 dark:bg-zinc-700\" />\n        {steps.map((s) => (\n          <li key={s.id} className=\"relative grid grid-cols-[22px_1fr] items-start gap-3\">\n            <span className={\"z-10 grid size-[22px] place-items-center rounded-full \" + dot[s.status]}>\n              {s.status === \"running\" && <Loader2 size={13} className=\"animate-spin motion-reduce:animate-none\" />}\n              {s.status === \"done\" && <Check size={13} strokeWidth={3} />}\n              {s.status === \"failed\" && <X size={13} strokeWidth={3} />}\n            </span>\n            <span className=\"pt-0.5\">\n              <span\n                className={\n                  \"block text-[13.5px] \" +\n                  (s.status === \"pending\" ? \"text-zinc-400\" : \"text-zinc-900 dark:text-zinc-100\")\n                }\n              >\n                {s.label}\n                <span className=\"sr-only\">, {s.status}</span>\n              </span>\n              {s.detail && <span className=\"mt-0.5 block text-xs text-zinc-500\">{s.detail}</span>}\n            </span>\n          </li>\n        ))}\n      </ol>\n      {failed && failureAction && <div className=\"mt-4 pl-[34px]\">{failureAction}</div>}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

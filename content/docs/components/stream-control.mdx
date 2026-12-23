@@ -1,0 +1,43 @@
+---
+title: Stop & Steer
+description: Pause an answer mid-stream and correct its direction, instead of waiting and starting over.
+---
+
+<Preview>
+  <StreamControl />
+</Preview>
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/stream-control.json
+```
+
+## Usage
+
+```tsx
+import { StreamControl } from "@/components/ui/stream-control";
+
+<StreamControl
+  text={answer}
+  onPausedChange={(paused) => (paused ? stream.pause() : stream.resume())}
+  onSteer={(note) => stream.restartWith(note)}
+/>;
+```
+
+The built-in stream is for demos. In an app, abort the request on pause and
+send the partial answer plus the note when the person steers.
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `text` | `string` | The answer to stream. |
+| `speed` | `number` | Characters per tick in the demo stream. |
+| `onSteer` | `(note: string) => void` | Fires with the correction. |
+| `onPausedChange` | `(paused: boolean) => void` | Fires on pause and resume. |
+
+## Accessibility
+
+Pausing moves focus to the correction field. The text is announced once it
+stops, not on every token.

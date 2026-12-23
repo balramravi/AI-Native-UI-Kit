@@ -102,6 +102,56 @@
       "name": "voice-switch",
       "title": "Voice Switch",
       "description": "A voice-mode switch with a live level meter."
+    },
+    {
+      "name": "command-menu",
+      "title": "Command Menu",
+      "description": "A searchable list of AI actions that can hand the query to the AI."
+    },
+    {
+      "name": "answer-compare",
+      "title": "Answer Compare",
+      "description": "Answer drafts in tabs to compare and keep one."
+    },
+    {
+      "name": "source-citations",
+      "title": "Source Citations",
+      "description": "Numbered citation markers that open the supporting passage."
+    },
+    {
+      "name": "reasoning-disclosure",
+      "title": "Reasoning Disclosure",
+      "description": "A collapsible summary of the model's reasoning steps."
+    },
+    {
+      "name": "agent-steps",
+      "title": "Agent Steps",
+      "description": "An agent's plan with the status of each step."
+    },
+    {
+      "name": "action-approval",
+      "title": "Action Approval",
+      "description": "Review and approve the actions an AI wants to take."
+    },
+    {
+      "name": "stream-control",
+      "title": "Stop & Steer",
+      "description": "Pause a streaming answer and correct its direction."
+    },
+    {
+      "name": "ai-badge",
+      "title": "AI Badge",
+      "description": "A label for AI-made content with a short explanation."
+    },
+    {
+      "name": "answer-skeleton",
+      "title": "Answer Skeleton",
+      "description": "A loading placeholder that says what the model is doing."
+    },
+    {
+      "name": "job-toast",
+      "title": "Job Toast",
+      "description": "A notice for background AI work with progress and actions."
     }
   ]
 }

@@ -12,6 +12,14 @@
     "parameters",
     "caveat",
     "ai-button",
+    "command-menu",
+    "answer-compare",
+    "source-citations",
+    "reasoning-disclosure",
+    "agent-steps",
+    "action-approval",
+    "stream-control",
+    "ai-badge",
     "---Controls---",
     "action-button",
     "icon-button",
@@ -23,6 +31,8 @@
     "range-slider",
     "value-slider",
     "reveal-content",
-    "voice-switch"
+    "voice-switch",
+    "answer-skeleton",
+    "job-toast"
   ]
 }

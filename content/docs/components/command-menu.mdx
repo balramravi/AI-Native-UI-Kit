@@ -1,0 +1,45 @@
+---
+title: Command Menu
+description: A searchable list of AI actions and places to go. When nothing matches, send the query to the AI.
+---
+
+<Preview>
+  <CommandMenuDemo />
+</Preview>
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/command-menu.json
+```
+
+## Usage
+
+```tsx
+import { CommandMenu } from "@/components/ui/command-menu";
+
+<CommandMenu
+  items={[
+    { id: "summarize", label: "Summarize this page", group: "Ask AI" },
+    { id: "history", label: "Chat history", group: "Go to" },
+  ]}
+  onSelect={(item) => run(item.id)}
+  onAsk={(query) => askAI(query)}
+/>;
+```
+
+It renders inline. To open it with ⌘K, put it inside your own dialog.
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `items` | `CommandItem[]` | `id`, `label`, `group`, and optional `icon`, `keywords`, `hint`. |
+| `onSelect` | `(item: CommandItem) => void` | Fires when an item runs. |
+| `onAsk` | `(query: string) => void` | Adds an "Ask AI" row for the typed query. Omit to hide it. |
+| `placeholder` | `string` | Input placeholder. |
+
+## Accessibility
+
+The input is a `combobox` that owns a `listbox`. Arrow keys move the active
+option, announced through `aria-activedescendant`, and Enter runs it.

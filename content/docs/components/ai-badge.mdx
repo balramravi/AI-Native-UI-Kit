@@ -1,0 +1,37 @@
+---
+title: AI Badge
+description: Marks content the AI made or helped with, and explains what that means on hover or focus.
+---
+
+<Preview>
+  <AIBadgeDemo />
+</Preview>
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/ai-badge.json
+```
+
+## Usage
+
+```tsx
+import { AIBadge } from "@/components/ui/ai-badge";
+
+<AIBadge kind="generated" model="Claude Opus 5.5" />
+<AIBadge kind="assisted" />
+<AIBadge kind="edited" />
+```
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `kind` | `"generated" \| "assisted" \| "edited"` | How much the AI made. |
+| `model` | `string` | Optional model name in the explanation. |
+| `children` | `ReactNode` | Override the label. |
+
+## Accessibility
+
+The badge is focusable, and its explanation is a `tooltip` linked with
+`aria-describedby`. Escape hides it.

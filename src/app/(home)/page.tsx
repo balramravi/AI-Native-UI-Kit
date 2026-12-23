@@ -19,7 +19,7 @@ function FigmaLogo() {
 }
 
 const stats = [
-  { n: "20", label: "live components" },
+  { n: "30", label: "live components" },
   { n: "6", label: "pattern families" },
   { n: "2", label: "Figma and React" },
 ];

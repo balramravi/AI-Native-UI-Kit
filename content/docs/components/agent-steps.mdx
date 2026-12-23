@@ -1,0 +1,42 @@
+---
+title: Agent Steps
+description: The plan an agent is following, step by step, with what each step found.
+---
+
+<Preview>
+  <AgentStepsDemo />
+</Preview>
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/agent-steps.json
+```
+
+## Usage
+
+```tsx
+import { AgentSteps } from "@/components/ui/agent-steps";
+
+<AgentSteps
+  title="Plan"
+  steps={[
+    { id: "read", label: "Read 48 support tickets", status: "done", detail: "Found 12 about onboarding" },
+    { id: "group", label: "Group them by cause", status: "running" },
+    { id: "draft", label: "Draft a summary", status: "pending" },
+  ]}
+  failureAction={<button onClick={retry}>Retry</button>}
+/>;
+```
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `steps` | `AgentStep[]` | `id`, `label`, `status` (`pending`, `running`, `done`, `failed`) and optional `detail`. |
+| `title` | `ReactNode` | Heading. Defaults to `"Plan"`. |
+| `failureAction` | `ReactNode` | Shown when a step fails. |
+
+## Accessibility
+
+Each step's status is read out after its label, and the progress count is a live region.

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-badge",
+  "type": "registry:component",
+  "title": "AI Badge",
+  "description": "A label for AI-made content with a short explanation.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/ai-badge/index.tsx",
+      "target": "components/ui/ai-badge/index.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\n\nimport { PenLine, Sparkles, Wand2 } from \"lucide-react\";\nimport { useId, useState, type ReactNode } from \"react\";\n\nexport type AIBadgeKind = \"generated\" | \"assisted\" | \"edited\";\n\nexport interface AIBadgeProps {\n  /** How much of this content the AI made. */\n  kind?: AIBadgeKind;\n  /** Optional model name, shown in the explanation. */\n  model?: string;\n  /** Override the label. */\n  children?: ReactNode;\n  className?: string;\n}\n\nconst kinds: Record<AIBadgeKind, { label: string; icon: ReactNode; explain: string; tone: string }> = {\n  generated: {\n    label: \"AI generated\",\n    icon: <Sparkles size={12} aria-hidden=\"true\" />,\n    explain: \"Written by AI. Check the facts before you rely on it.\",\n    tone: \"bg-(--a) text-white\",\n  },\n  assisted: {\n    label: \"AI assisted\",\n    icon: <Wand2 size={12} aria-hidden=\"true\" />,\n    explain: \"Written by a person, with AI suggestions.\",\n    tone: \"bg-[color-mix(in_oklab,var(--a)_14%,transparent)] text-(--a) dark:text-[color-mix(in_oklab,var(--a)_55%,white)]\",\n  },\n  edited: {\n    label: \"Edited by you\",\n    icon: <PenLine size={12} aria-hidden=\"true\" />,\n    explain: \"Started by AI and changed by you.\",\n    tone: \"border border-zinc-300 text-zinc-700 dark:border-zinc-600 dark:text-zinc-300\",\n  },\n};\n\n/**\n * Marks content the AI made or helped with. Hover or focus it for a one-line\n * explanation of what that means.\n */\nexport function AIBadge({ kind = \"generated\", model, children, className = \"\" }: AIBadgeProps) {\n  const k = kinds[kind];\n  const [open, setOpen] = useState(false);\n  const id = useId();\n\n  return (\n    <span className=\"[--a:var(--ai-accent,#25765b)] relative inline-flex\">\n      <button\n        type=\"button\"\n        aria-describedby={id}\n        onMouseEnter={() => setOpen(true)}\n        onMouseLeave={() => setOpen(false)}\n        onFocus={() => setOpen(true)}\n        onBlur={() => setOpen(false)}\n        onKeyDown={(e) => e.key === \"Escape\" && setOpen(false)}\n        className={\n          \"inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 text-[11.5px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--a) \" +\n          k.tone +\n          \" \" +\n          className\n        }\n      >\n        {k.icon}\n        {children ?? k.label}\n      </button>\n      <span\n        id={id}\n        role=\"tooltip\"\n        className={\n          \"absolute bottom-full left-1/2 z-20 mb-2 w-56 -translate-x-1/2 rounded-lg bg-zinc-900 px-3 py-2 text-xs leading-snug text-white shadow-lg transition-opacity dark:bg-zinc-700 \" +\n          (open ? \"opacity-100\" : \"pointer-events-none opacity-0\")\n        }\n      >\n        {k.explain}\n        {model && <span className=\"mt-1 block text-zinc-400\">Model: {model}</span>}\n      </span>\n    </span>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+---
+title: Answer Skeleton
+description: A placeholder for an answer on its way, with a line about what the model is doing.
+---
+
+<Preview>
+  <AnswerSkeletonDemo />
+</Preview>
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/answer-skeleton.json
+```
+
+## Usage
+
+```tsx
+import { AnswerSkeleton } from "@/components/ui/answer-skeleton";
+
+{isLoading ? (
+  <AnswerSkeleton stages={["Reading 3 sources", "Comparing findings", "Writing the answer"]} />
+) : (
+  <Answer />
+)}
+```
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `stages` | `string[]` | Shown in turn; the last one stays. |
+| `interval` | `number` | Milliseconds per stage. Defaults to `1600`. |
+| `lines` | `number` | Placeholder lines. Defaults to `4`. |
+
+## Accessibility
+
+`role="status"` with `aria-busy`. The lines are hidden from screen readers.

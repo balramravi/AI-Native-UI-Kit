@@ -18,7 +18,17 @@ import { ToneMixer } from '@/components/ui/tone-mixer';
 import { RangeSlider } from '@/components/ui/range-slider';
 import { ValueSlider } from '@/components/ui/value-slider';
 import { RevealContent } from '@/components/ui/reveal-content';
+import { AnswerCompare } from '@/components/ui/answer-compare';
+import { SourceCitations } from '@/components/ui/source-citations';
+import { StreamControl } from '@/components/ui/stream-control';
 import {
+  ActionApprovalDemo,
+  AgentStepsDemo,
+  AIBadgeDemo,
+  AnswerSkeletonDemo,
+  CommandMenuDemo,
+  JobToastDemo,
+  ReasoningDisclosureDemo,
   ActionButtonDemo,
   IconButtonDemo,
   SegmentedControlDemo,
@@ -54,6 +64,16 @@ export function getMDXComponents(components?: MDXComponents) {
     SegmentedControlDemo,
     SettingSwitchDemo,
     VoiceSwitchDemo,
+    AnswerCompare,
+    SourceCitations,
+    StreamControl,
+    ActionApprovalDemo,
+    AgentStepsDemo,
+    AIBadgeDemo,
+    AnswerSkeletonDemo,
+    CommandMenuDemo,
+    JobToastDemo,
+    ReasoningDisclosureDemo,
     ...components,
   } satisfies MDXComponents;
 }

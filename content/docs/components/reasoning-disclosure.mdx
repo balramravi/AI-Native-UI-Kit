@@ -1,0 +1,36 @@
+---
+title: Reasoning Disclosure
+description: A one-line summary of how the model reached its answer, with the steps one click away.
+---
+
+<Preview>
+  <ReasoningDisclosureDemo />
+</Preview>
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/reasoning-disclosure.json
+```
+
+## Usage
+
+```tsx
+import { ReasoningDisclosure } from "@/components/ui/reasoning-disclosure";
+
+<ReasoningDisclosure thinking={isThinking} seconds={elapsed} steps={steps} />;
+```
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `steps` | `ReactNode[]` | The steps, in order. |
+| `thinking` | `boolean` | Shows "Thinking…" and a working row. |
+| `seconds` | `number` | Shown as "Thought for 12s" once done. |
+| `open` / `defaultOpen` | `boolean` | Controlled or initial state. |
+| `onOpenChange` | `(open: boolean) => void` | Fires on toggle. |
+
+## Accessibility
+
+A button with `aria-expanded` controls the step list. The status line is a live region.

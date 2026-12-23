@@ -1,0 +1,39 @@
+---
+title: Answer Compare
+description: Versions of an answer in tabs, so people can compare and keep the one they prefer.
+---
+
+<Preview>
+  <AnswerCompare />
+</Preview>
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/answer-compare.json
+```
+
+## Usage
+
+```tsx
+import { AnswerCompare } from "@/components/ui/answer-compare";
+
+<AnswerCompare
+  drafts={[
+    { id: "a", label: "Draft A", note: "Direct", content: draftA },
+    { id: "b", label: "Draft B", note: "Warmer", content: draftB },
+  ]}
+  onChoose={(id) => keep(id)}
+/>;
+```
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `drafts` | `AnswerDraft[]` | `id`, `label`, `content` and an optional `note`. |
+| `onChoose` | `(id: string) => void` | Fires with the kept draft. |
+
+## Accessibility
+
+Standard tabs: arrow keys move between drafts, and the panel is labelled by its tab.

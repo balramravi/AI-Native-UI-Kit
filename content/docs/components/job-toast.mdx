@@ -1,0 +1,45 @@
+---
+title: Job Toast
+description: A small notice for AI work running in the background, with progress and a next step.
+---
+
+<Preview>
+  <JobToastDemo />
+</Preview>
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/job-toast.json
+```
+
+## Usage
+
+```tsx
+import { JobToast } from "@/components/ui/job-toast";
+
+<JobToast
+  title={done ? "4 images ready" : "Generating 4 images"}
+  status={done ? "done" : "running"}
+  progress={progress}
+  actionLabel="View"
+  onAction={open}
+  secondaryLabel="Undo"
+  onSecondary={undo}
+  onDismiss={hide}
+/>;
+```
+
+Place it yourself, for example fixed in a corner of the screen.
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `title` | `ReactNode` | What's happening. |
+| `status` | `"running" \| "done" \| "failed"` | Current state. |
+| `progress` | `number` | 0–1. Omit for an indeterminate bar. |
+| `detail` | `ReactNode` | Second line. |
+| `actionLabel` / `onAction` | | Main action, shown when not running. |
+| `secondaryLabel` / `onSecondary` | | Secondary action, e.g. Undo or Retry. |
+| `onDismiss` | `() => void` | Shows a close button. |

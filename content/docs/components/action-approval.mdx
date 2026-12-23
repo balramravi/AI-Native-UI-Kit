@@ -1,0 +1,43 @@
+---
+title: Action Approval
+description: The actions an AI wants to take, for a person to review and approve before anything happens.
+---
+
+<Preview>
+  <ActionApprovalDemo />
+</Preview>
+
+High-risk actions start unticked and are flagged, and the button says exactly
+how many actions will run.
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/action-approval.json
+```
+
+## Usage
+
+```tsx
+import { ActionApproval } from "@/components/ui/action-approval";
+
+<ActionApproval
+  actions={[
+    { id: "draft", label: "Draft replies to 4 customers", detail: "Saved as drafts" },
+    { id: "close", label: "Close 3 duplicate tickets", detail: "Customers are notified", risk: "high" },
+  ]}
+  onApprove={(ids) => execute(ids)}
+  onCancel={dismiss}
+  onUndo={revert}
+/>;
+```
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `actions` | `ProposedAction[]` | `id`, `label`, optional `detail` and `risk` (`low` or `high`). |
+| `title` | `ReactNode` | Heading. |
+| `onApprove` | `(ids: string[]) => void` | Fires with the approved ids. |
+| `onCancel` | `() => void` | Shows a Cancel button. |
+| `onUndo` | `() => void` | Shows Undo after approval. |

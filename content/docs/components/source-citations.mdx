@@ -1,0 +1,45 @@
+---
+title: Source Citations
+description: Numbered markers in an answer that open the exact passage each claim rests on.
+---
+
+<Preview>
+  <SourceCitations />
+</Preview>
+
+## Installation
+
+```bash
+npx shadcn@latest add https://ai-native-ui.com/r/source-citations.json
+```
+
+## Usage
+
+Write `[1]`, `[2]`… in the text where a source supports a claim:
+
+```tsx
+import { SourceCitations } from "@/components/ui/source-citations";
+
+<SourceCitations
+  text="Most drop-off happens at account linking [1]."
+  sources={[
+    {
+      title: "Onboarding funnel review",
+      url: "https://example.com/funnel",
+      excerpt: "62% of abandoned sessions ended on the bank-linking screen.",
+    },
+  ]}
+/>;
+```
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `text` | `string` | Answer text with `[n]` markers. |
+| `sources` | `CitationSource[]` | `title`, `url` and `excerpt`. `[1]` is the first source. |
+
+## Accessibility
+
+Each marker is a button named after its source, with `aria-expanded`. The
+passage appears in a live region.

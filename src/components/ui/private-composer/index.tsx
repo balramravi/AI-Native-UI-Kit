@@ -44,7 +44,7 @@ export function PrivateComposer({
   return (
     <div
       className={
-        "w-full max-w-md rounded-2xl border border-white/10 bg-zinc-900 p-3.5 text-zinc-100 shadow-xl " +
+        "@container w-full max-w-md rounded-2xl border border-white/10 bg-zinc-900 p-3.5 text-zinc-100 shadow-xl " +
         className
       }
     >
@@ -88,8 +88,8 @@ export function PrivateComposer({
         className="w-full resize-none bg-transparent px-1 py-1 text-[15px] outline-none placeholder:text-zinc-500"
       />
 
-      <div className="mt-2 flex items-center justify-between">
-        <div className="flex items-center gap-0.5 text-zinc-400">
+      <div className="mt-2 flex items-center justify-between gap-1">
+        <div className="flex min-w-0 flex-wrap items-center gap-0.5 text-zinc-400">
           <button
             type="button"
             aria-label="Attach"
@@ -99,19 +99,19 @@ export function PrivateComposer({
           </button>
           <button
             type="button"
-            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm hover:bg-white/5 hover:text-zinc-200"
+            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm whitespace-nowrap hover:bg-white/5 hover:text-zinc-200"
           >
             <Telescope size={15} /> Research
           </button>
           <button
             type="button"
-            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm hover:bg-white/5 hover:text-zinc-200"
+            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm whitespace-nowrap hover:bg-white/5 hover:text-zinc-200"
           >
             <Globe size={15} /> {source} <ChevronDown size={13} />
           </button>
-          <span className="hidden px-2 text-sm sm:inline">{model}</span>
+          <span className="hidden px-2 text-sm whitespace-nowrap @sm:inline">{model}</span>
         </div>
-        <div className="flex items-center gap-0.5">
+        <div className="flex shrink-0 items-center gap-0.5">
           <button
             type="button"
             aria-label="Voice"
