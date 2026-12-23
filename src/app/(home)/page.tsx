@@ -87,7 +87,7 @@ export default function HomePage() {
     <main className="flex flex-1 flex-col">
       {/* Hero: always dark, like the Figma kit's cover */}
       <section aria-labelledby="hero-title" className="bg-[#0c1120] text-[#eef1f8]">
-        <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-4 pt-12 pb-16 sm:px-7 lg:grid-cols-[1.15fr_.85fr] lg:pt-16 lg:pb-20">
+        <div className="mx-auto grid max-w-[1400px] items-center gap-12 px-4 pt-12 pb-16 sm:px-7 lg:grid-cols-[1.15fr_.85fr] lg:pt-16 lg:pb-20">
           <div>
             <p className="font-mono text-[11px] font-medium tracking-[.14em] text-[#98a2bb] uppercase">
               Open design system · Figma + React
@@ -146,7 +146,7 @@ export default function HomePage() {
         aria-labelledby="components-title"
         className="scroll-mt-16 bg-white pt-14 pb-24 dark:bg-fd-background"
       >
-        <div className="mx-auto max-w-[1240px] px-4 sm:px-7">
+        <div className="mx-auto max-w-[1400px] px-4">
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div>
               <h2 id="components-title" className="text-4xl tracking-tight">
@@ -168,7 +168,7 @@ export default function HomePage() {
 
       {/* Pattern families */}
       <section id="patterns" aria-labelledby="patterns-title" className="py-20">
-        <div className="mx-auto max-w-[1240px] px-4 sm:px-7">
+        <div className="mx-auto max-w-[1400px] px-4">
           <h2 id="patterns-title" className="text-4xl tracking-tight">
             Pattern families
           </h2>
@@ -204,7 +204,7 @@ export default function HomePage() {
 
       {/* Closing line */}
       <section className="bg-[#0c1120] text-[#eef1f8]">
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-end justify-between gap-8 px-4 py-20 sm:px-7">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-end justify-between gap-8 px-4 py-20 sm:px-7">
           <p className="text-[clamp(40px,6vw,80px)] leading-[.95] tracking-[-.03em] uppercase">
             Good AI products
             <br />
